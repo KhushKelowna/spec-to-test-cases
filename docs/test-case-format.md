@@ -19,7 +19,7 @@ cases:
     preconditions:
       - A project exists with a known API token
     steps:
-      - Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`
+      - "Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`"
     expected:
       - The response status is 401
       - No run is stored for the project
@@ -51,4 +51,18 @@ cases:
 | `cases[].confidence` | yes | `score` 0 to 100 and a `rationale` (REQ-FMT-006) |
 | `cases[].review` | no | `status` (`draft`, `approved`, `flagged`, `rejected`) and `notes`. Defaults to `draft` |
 
-How priority, risk and confidence are decided is defined by the rule files added in milestone 2.
+## How the values are decided
+
+The rule files in [`.claude/rules/`](../.claude/rules/) say how to choose each value. Claude Code
+loads them whenever it works on a file in `test-cases/`.
+
+| Rule file | Decides |
+| --- | --- |
+| [test-design.md](../.claude/rules/test-design.md) | Which cases a requirement needs, `technique` and `level` |
+| [naming.md](../.claude/rules/naming.md) | `id`, `title`, `steps` and `expected` wording |
+| [priority.md](../.claude/rules/priority.md) | `priority` |
+| [risk.md](../.claude/rules/risk.md) | `risk` |
+| [confidence.md](../.claude/rules/confidence.md) | `confidence.score`, `rationale` and when to set `review.status: flagged` |
+
+The parts that can be checked mechanically are enforced by `npm run validate` (REQ-RULE-001 to 005
+in [requirements.md](requirements.md)).

@@ -1,4 +1,5 @@
 import type { Requirement } from "../specs/parse-spec.ts";
+import { ruleIssues } from "./rules.ts";
 import { normalizeForQuote, TestCaseFileSchema, type TestCase } from "./schema.ts";
 
 export { normalizeForQuote } from "./schema.ts";
@@ -51,7 +52,7 @@ function traceIssues(testCase: TestCase, area: string, byId: ReadonlyMap<string,
 
 /**
  * Checks test case files against the schema and the pinned requirements
- * (REQ-FMT-001..007). Pure: the caller reads the files and the specs.
+ * (REQ-FMT-001..007) and the rule checks (REQ-RULE-001..004). Pure: the caller reads the files and the specs.
  */
 export function validateTestCaseFiles(
   files: readonly TestCaseFileInput[],
@@ -91,6 +92,7 @@ export function validateTestCaseFiles(
       if (firstUse) add(`case ID ${testCase.id} is already used in ${firstUse}`);
       else seenCaseIds.set(testCase.id, path);
       traceIssues(testCase, area, byId).forEach(add);
+      ruleIssues(testCase).forEach(add);
     }
   }
   return issues;

@@ -145,7 +145,9 @@ describe("validateTestCaseFiles", () => {
   });
 
   it.each([0, 100])("REQ-FMT-006: accepts the boundary confidence %i", (score) => {
-    expect(messages([file([validCase({ confidence: { score, rationale: "ok" } })])])).toEqual([]);
+    // Flagged, because a draft below 70 breaks REQ-RULE-001, which is tested separately.
+    const review = { status: "flagged" };
+    expect(messages([file([validCase({ confidence: { score, rationale: "ok" }, review })])])).toEqual([]);
   });
 
   it("REQ-FMT-007: rejects a trace to another area", () => {
@@ -161,6 +163,22 @@ describe("validateTestCaseFiles", () => {
       { requirement: "REQ-GEN-003", quote: "stable data-testid attribute" },
     ];
     expect(messages([file([validCase({ traces })])])).toEqual([]);
+  });
+});
+
+describe("validateTestCaseFiles with rule checks", () => {
+  it("REQ-RULE-001: reports rule problems against the case", () => {
+    const issues = validateTestCaseFiles(
+      [file([validCase({ confidence: { score: 50, rationale: "-50 guess" } })])],
+      REQUIREMENTS,
+    );
+    expect(issues).toEqual([
+      {
+        file: "test-cases/ingest.yaml",
+        caseId: "TC-INGEST-001",
+        message: expect.stringMatching(/below 70/),
+      },
+    ]);
   });
 });
 
