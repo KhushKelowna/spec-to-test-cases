@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate.ts",
     "specs:sync": "tsx scripts/sync-specs.ts",
-    "matrix": "tsx scripts/matrix.ts"
+    "matrix": "tsx scripts/matrix.ts",
+    "site": "tsx scripts/site.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
