@@ -63,3 +63,19 @@ quietly ignored.
   `Test`, `Ensure` or `Validate`, and does not contain the word `should`. Case is ignored.
 - **REQ-RULE-005:** The confidence band is `high` for 90 to 100, `medium` for 70 to 89 and `low`
   for 0 to 69.
+
+## Traceability matrix (`REQ-MTX`)
+
+- **REQ-MTX-001:** The matrix has one row per requirement in the pinned specs, in spec order. Each
+  row shows the requirement ID, its spec file, the IDs of the cases that trace it, and how many of
+  those are flagged.
+- **REQ-MTX-002:** Each row has a status: `withdrawn` for a withdrawn requirement, `uncovered`
+  when no case traces it, `needs review` when every case that traces it is flagged, and
+  `covered` otherwise. Rejected cases do not count, so a requirement traced only by rejected cases
+  is `uncovered`.
+- **REQ-MTX-003:** A summary counts requirements by status, and cases by review status and by
+  confidence band (REQ-RULE-005). Rejected cases are counted but excluded from the bands.
+- **REQ-MTX-004:** `npm run matrix` writes the matrix as Markdown to `docs/traceability.md`: the
+  summary, then one table per spec file. Uncovered and needs-review rows are easy to spot.
+- **REQ-MTX-005:** `npm run matrix -- --check` exits with code 1 if `docs/traceability.md` is not
+  what the current specs and cases produce. CI runs it, so the committed matrix is never stale.
