@@ -32,3 +32,6 @@ jobs:
       # REQ-VAL-003: a broken trace or malformed test case cannot merge.
       - name: Validate test cases
         run: npm run validate
+      # REQ-MTX-005: the committed matrix must match the specs and cases.
+      - name: Traceability matrix is up to date
+        run: npm run matrix -- --check
