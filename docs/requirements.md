@@ -33,8 +33,9 @@ The format itself is described in [test-case-format.md](test-case-format.md).
 - **REQ-FMT-003:** Every case traces to at least one requirement, and every traced requirement ID
   exists in the pinned specs.
 - **REQ-FMT-004:** Every trace quotes the requirement it covers. The quote must appear in that
-  requirement's text, ignoring Markdown emphasis, code marks, case and runs of whitespace. This
-  is what ties a case to a specific line instead of a whole requirement.
+  requirement's text, ignoring Markdown emphasis, code marks, case and runs of whitespace, and it
+  must be at least three words long. This is what ties a case to a specific line instead of a
+  whole requirement.
 - **REQ-FMT-005:** Tracing a withdrawn requirement is an error.
 - **REQ-FMT-006:** Confidence is a whole number from 0 to 100 with a written rationale.
 - **REQ-FMT-007:** A case can only trace requirements from its own file's area, unless the trace
