@@ -301,14 +301,20 @@ cases:
     priority: P2
     risk: medium
     steps:
+      - Seed test `cart › totals` as flaky only on main and test `checkout › applies coupon` as flaky only on feature/coupons
       - Open the home page
       - Choose project demo-shop and branch feature/coupons in the filters
     expected:
-      - Only results from feature/coupons are used for the chart and list
+      - The top list shows `checkout › applies coupon`
+      - The top list does not show `cart › totals`
       - The URL contains the project and branch
     confidence:
       score: 90
       rationale: -10 the URL parameter names are not specified.
+    review:
+      status: draft
+      notes: 'test-reviewer: "only results from the branch are used" could not be observed; seeded two tests so
+        the filter has a visible effect.'
   - id: TC-DASH-017
     title: Opening a shared filter URL applies the filters
     traces:
