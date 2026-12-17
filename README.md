@@ -19,8 +19,8 @@ dashboard that flags flaky tests. Its specs are pinned in
 | --- | --- | --- |
 | 1 | Scaffold, test case format, validator, spec sync, CI | Done |
 | 2 | Rule files: test design, naming, priority, risk, confidence | Done |
-| 3 | `test-designer` subagent and `/design-tests` skill, ingest spec designed | In review |
-| 4 | `test-reviewer` subagent, all specs covered | Planned |
+| 3 | `test-designer` subagent and `/design-tests` skill, ingest spec designed | Done |
+| 4 | `test-reviewer` subagent and `/review-tests` skill, all specs covered | In review |
 | 5 | Traceability matrix | Planned |
 | 6 | Coverage dashboard on GitHub Pages | Planned |
 
@@ -82,10 +82,39 @@ work to the [`test-designer`](.claude/agents/test-designer.md) subagent, re-runs
 and shows you the flagged cases and the spec gaps it found. The subagent works only from the
 spec and the rule files, never from the app's source code.
 
-First run, on the ingest spec: **55 cases, 8 flagged for review, 10 spec gaps found**. See
-[`test-cases/ingest.yaml`](test-cases/ingest.yaml) and the
-[run notes](docs/runs/01-ingest.md). The spec gaps are the most useful output: questions such as
-"is 10 MB 10,000,000 or 10,485,760 bytes?" that the spec never answered.
+Then challenge them:
+
+```text
+/review-tests ingest
+```
+
+The [`/review-tests`](.claude/skills/review-tests/SKILL.md) skill hands the file to the
+[`test-reviewer`](.claude/agents/test-reviewer.md) subagent, a sceptical reviewer that assumes
+every case is wrong until checked. It fixes what the spec makes clear and flags the rest.
+
+### Results so far
+
+All 45 requirements of Flaky Test Radar are covered: **130 cases, 15 flagged for human review**.
+
+| Spec | Cases | Flagged | Run notes |
+| --- | --- | --- | --- |
+| Ingest | 57 | 9 | [design](docs/runs/01-ingest.md), [review](docs/runs/01-ingest-review.md) |
+| Overview | 7 | 1 | [design and review](docs/runs/02-04-design-and-review.md) |
+| Flaky score | 29 | 0 | same |
+| Dashboard | 19 | 3 | same |
+| Mobile | 18 | 2 | same |
+
+The spec gaps are the most useful output: questions such as "is 10 MB 10,000,000 or 10,485,760
+bytes?" that the spec never answered.
+
+### A reviewer catching a weak case
+
+The designer wrote "Upload just under 10 MB is accepted" at 10,000,000 bytes, with a confident 90:
+the size is under the limit whichever way "10 MB" is read. The reviewer pointed out that this is
+the problem. A case that passes under both readings sits 485,760 bytes from the boundary, so it
+cannot catch an off-by-one and it hides the ambiguity. It moved the case to the limit minus one
+byte and added a flagged case at 10,000,001 bytes, the one size where the two readings disagree.
+[Full before and after](docs/runs/01-ingest-review.md#before-and-after-why-a-reviewer-matters).
 
 ## Run it
 
@@ -128,6 +157,9 @@ A running log, filled in from PR reviews as the project grows.
 | 2 | The example case in the README and format doc, written in milestone 1, was not valid YAML: an unquoted step containing `Authorization: Bearer ...` parses as a map, not a string. | Running the doc example through `npm run validate` before opening this PR. The step is now quoted. |
 | 3 | The first ingest run used level `integration` for four cases, a value the format does not have, and left two JSON snippets unquoted so YAML read them as maps. | `npm run validate`, which the subagent must pass before it reports back. Both fixed in the same run; details in the [run notes](docs/runs/01-ingest.md). |
 | 3 | P1 came out at 45% of ingest cases, against a guide of about a quarter. | The priority rule's own "look again" check. Kept, because most of ingest is a listed risk hot spot, and recorded in the run notes for review. |
+| 4 | The designer marked 79% of flaky score cases P1, and four score cases only asserted that a score "exists", which a wrong formula would also pass. | The test-reviewer pass. P1 is now 48%, and the cases assert exact values. |
+| 4 | The first draft of the "fixed test drops from Flaky to Watch" case aged every commit equally, so the score could not change. | Recomputing every expected value by hand. The validator cannot check arithmetic, which is why the reviewer step exists. |
+| 4 | The title rule rejected five good titles starting with "Test", because in this app "test" is the subject, not filler. | The validator itself. Titles were reworded; the rule is left as is until its owner decides. |
 
 ## License
 
