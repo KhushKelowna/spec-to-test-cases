@@ -7,6 +7,8 @@ cases:
     traces:
       - requirement: REQ-INGEST-001
         quote: A CI job can upload a report with POST /api/runs
+      - requirement: REQ-INGEST-008
+        quote: A successful upload returns HTTP 201
     technique: happy-path
     level: api
     priority: P1
@@ -23,6 +25,9 @@ cases:
     confidence:
       score: 100
       rationale: Endpoint, header format and success status (REQ-INGEST-008) are stated exactly.
+    review:
+      status: draft
+      notes: "test-reviewer: added the REQ-INGEST-008 trace, because the 201 it asserts is only stated there."
 
   - id: TC-INGEST-002
     title: Upload with no Authorization header returns 401
@@ -61,7 +66,7 @@ cases:
       rationale: Status code and condition are stated exactly.
 
   - id: TC-INGEST-004
-    title: Upload with another project's token is stored under that other project
+    title: Upload is stored under the project that owns the token
     traces:
       - requirement: REQ-INGEST-001
         quote: authenticated by a per-project API token
@@ -82,6 +87,9 @@ cases:
     confidence:
       score: 75
       rationale: -15 assumes the token decides the project; -10 where the run appears is inferred from "per-project".
+    review:
+      status: draft
+      notes: "test-reviewer: retitled; the old title did not say which project the run belongs to."
 
   - id: TC-INGEST-005
     title: Token sent with a scheme other than Bearer returns 401
@@ -249,7 +257,10 @@ cases:
       - Upload a valid report with commit, branch, runUrl and startedAt from `testData`
       - Open the uploaded test's detail page
     expected:
-      - The stored run has commit `a1b2c3d`, branch `feature/coupons`, run URL `https://ci.example.com/runs/42` and start time 2026-12-01T10:00:00Z
+      - The stored commit is `a1b2c3d`
+      - The stored branch is `feature/coupons`
+      - The stored run URL is `https://ci.example.com/runs/42`
+      - The stored start time is 2026-12-01T10:00:00Z
     testData:
       commit: a1b2c3d
       branch: feature/coupons
@@ -258,6 +269,9 @@ cases:
     confidence:
       score: 90
       rationale: -10 how the stored values are observed (detail page or database) is not specified.
+    review:
+      status: draft
+      notes: "test-reviewer: split one expected item with four facts into four, so a failure names the wrong field."
 
   - id: TC-INGEST-014
     title: Upload without the commit parameter is rejected and nothing is stored
@@ -335,10 +349,14 @@ cases:
       - Note the current time
       - Upload a valid report with commit, branch and runUrl but no startedAt
     expected:
-      - The stored start time is within a few seconds of the noted time
+      - The stored start time is not earlier than the time noted before the request
+      - The stored start time is not later than the time the response arrived
     confidence:
-      score: 80
-      rationale: -10 depends on clock timing the spec leaves open (how close is "the upload time"); -10 how the value is observed is not specified.
+      score: 90
+      rationale: -10 how the value is observed is not specified.
+    review:
+      status: draft
+      notes: "test-reviewer: replaced \"within a few seconds\" with exact bounds a script can assert; that removed the timing deduction."
 
   - id: TC-INGEST-018
     title: Upload with a startedAt that is not ISO 8601 is rejected
@@ -485,21 +503,28 @@ cases:
       rationale: -15 assumes binary megabytes.
 
   - id: TC-INGEST-025
-    title: Upload just under 10 MB is accepted
+    title: Upload one byte under 10 MB is accepted
     traces:
       - requirement: REQ-INGEST-005
         quote: Uploads over 10 MB return HTTP 413
     technique: boundary-value
     level: api
-    priority: P3
-    risk: medium
+    priority: P2
+    risk: high
     steps:
-      - Upload a valid JUnit report of 10,000,000 bytes
+      - Upload a valid JUnit report padded to `testData.limitBytes` - 1 bytes
     expected:
       - The response status is 201
+    testData:
+      limitBytes: 10485760
+    assumptions:
+      - 10 MB means 10,485,760 bytes.
     confidence:
-      score: 90
-      rationale: -10 whichever definition of MB applies, 10,000,000 bytes is not over the limit, but the exact limit is inferred.
+      score: 85
+      rationale: -15 assumes binary megabytes.
+    review:
+      status: draft
+      notes: "test-reviewer: was 10,000,000 bytes, which is 485,760 bytes below the assumed limit, so it tested nothing near the boundary. Now limit - 1. The 10,000,000 question moved to TC-INGEST-056."
 
   - id: TC-INGEST-026
     title: Oversized upload with a wrong token returns 401
@@ -810,7 +835,7 @@ cases:
     traces:
       - requirement: REQ-INGEST-012
         quote: passed → passed, failed / timedOut / interrupted → failed, skipped → skipped
-    technique: equivalence-partitioning
+    technique: decision-table
     level: unit
     priority: P1
     risk: high
@@ -834,6 +859,8 @@ cases:
     traces:
       - requirement: REQ-INGEST-012
         quote: Each retry attempt is stored as its own result
+      - requirement: REQ-INGEST-008
+        quote: counts of passed, failed and skipped results
     technique: state-transition
     level: api
     priority: P1
@@ -848,6 +875,9 @@ cases:
     confidence:
       score: 90
       rationale: -10 the response counts follow from REQ-INGEST-008 counting results, which is inferred.
+    review:
+      status: draft
+      notes: "test-reviewer: added the REQ-INGEST-008 trace for the counts it asserts."
 
   - id: TC-INGEST-044
     title: Playwright attempt with an unknown status is rejected
@@ -1073,3 +1103,49 @@ cases:
     confidence:
       score: 80
       rationale: -10 the form of the refusal is not specified; -10 the command is not named.
+
+  # Added by test-reviewer
+  - id: TC-INGEST-056
+    title: Upload of 10,000,001 bytes is accepted only if 10 MB means 10,485,760 bytes
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - Upload a valid JUnit report padded to 10,000,001 bytes
+    expected:
+      - The response status is 201
+    assumptions:
+      - 10 MB means 10,485,760 bytes. If it means 10,000,000, the expected status is 413.
+    confidence:
+      score: 65
+      rationale: -15 assumes binary megabytes; -20 the expected status flips with a definition the spec does not give.
+    review:
+      status: flagged
+      notes: "test-reviewer: this size sits between the two possible limits, so it is the one case that tells them apart. Is 10 MB 10,000,000 or 10,485,760 bytes?"
+
+  - id: TC-INGEST-057
+    title: Bearer header with an empty token returns 401
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+    technique: negative
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - "Send a valid JUnit upload with the header `Authorization: Bearer ` and nothing after it"
+    expected:
+      - The response status is 401
+      - No run is stored
+    assumptions:
+      - An empty token counts as a missing token.
+    confidence:
+      score: 85
+      rationale: -15 assumes an empty token is treated as missing.
+    review:
+      status: draft
+      notes: "test-reviewer: added; the designer covered no header, a wrong token and a wrong scheme, but not an empty token."
