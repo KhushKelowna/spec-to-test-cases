@@ -17,8 +17,8 @@ dashboard that flags flaky tests. Its specs are pinned in
 
 | Milestone | What | Status |
 | --- | --- | --- |
-| 1 | Scaffold, test case format, validator, spec sync, CI | In review |
-| 2 | Rule files: test design, naming, priority, risk, confidence | Planned |
+| 1 | Scaffold, test case format, validator, spec sync, CI | Done |
+| 2 | Rule files: test design, naming, priority, risk, confidence | In review |
 | 3 | `test-designer` subagent and `/design-tests` skill | Planned |
 | 4 | `test-reviewer` subagent, all specs covered | Planned |
 | 5 | Traceability matrix | Planned |
@@ -47,7 +47,26 @@ dashboard that flags flaky tests. Its specs are pinned in
 ```
 
 The validator fails if a quote is not in the requirement it claims to cover, so a case cannot
-drift away from the spec unnoticed. The full format is in
+drift away from the spec unnoticed.
+
+## How confidence is scored
+
+Confidence answers: how sure are we that the expected result is what the spec requires? Each
+case starts at 100 and loses points for every gap, using the rubric in
+[`.claude/rules/confidence.md`](.claude/rules/confidence.md):
+
+| Deduction | When |
+| --- | --- |
+| −10 | Expected result is stated, but the exact value has to be inferred |
+| −15 | Each assumption the case makes because the spec is silent |
+| −20 | Expected result comes from good practice, not the spec |
+| −10 | Two requirements interact and the spec does not say which wins |
+| −10 | Depends on time, time zones or ordering the spec leaves open |
+| −5 | The quoted line is vague in itself |
+
+Cases scoring 90 or more need no human review. Cases below 70 must be `flagged`, and the
+validator fails if one is left as `draft`. That is how "only low-confidence cases go to a human"
+is enforced rather than hoped for. The full format is in
 [docs/test-case-format.md](docs/test-case-format.md).
 
 ## Run it
@@ -73,6 +92,9 @@ those decisions, working through [Claude Code](https://code.claude.com).
   - **Every case quotes its requirement**, and CI checks the quote, so tracing is enforced, not
     hoped for.
   - **Specs are pinned to a commit**, so test cases are always designed against a known version.
+- [`.claude/rules/`](.claude/rules/) holds five path-scoped rule files (test design, naming,
+  priority, risk, confidence). They load only when Claude works in `test-cases/`, so they cost no
+  context elsewhere. Their mechanical parts are checked by the validator (`REQ-RULE`).
 - Commits Claude wrote carry a `Co-Authored-By: Claude` trailer.
 
 ### Where Claude got it wrong
@@ -84,6 +106,7 @@ A running log, filled in from PR reviews as the project grows.
 | 1 | The first spec parser test expected a requirement on line 12 of the fixture. It was on line 11; Claude had miscounted the fixture's blank lines. | The tests, run before the parser was trusted. The test was fixed, not the parser. |
 | 1 | A validator test used a one-word quote, which the new "at least three words" rule rejects for a different reason than the test meant to check. | The failing test showed the wrong error message. The fixture now uses a longer quote. |
 | 1 | ESLint was pinned to 10.0.1, which pulled in a `minimatch` version with two moderate advisories. | `npm audit` before opening the PR. Updated to ESLint 10.17. |
+| 2 | Adding the "below 70 must be flagged" rule broke an older test that accepted a confidence of 0 on a `draft` case. Claude had not checked which existing fixtures the new rule would catch. | The full test run after wiring the rule into the validator. The fixture now marks that case `flagged`. |
 
 ## License
 
