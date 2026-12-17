@@ -100,7 +100,7 @@ describe("validateTestCaseFiles", () => {
   });
 
   it("REQ-FMT-003: rejects a trace to a requirement that does not exist", () => {
-    const traces = [{ requirement: "REQ-INGEST-404", quote: "anything" }];
+    const traces = [{ requirement: "REQ-INGEST-404", quote: "any quote at all" }];
     expect(messages([file([validCase({ traces })])])).toEqual([
       "REQ-INGEST-404 does not exist in the pinned specs",
     ]);
