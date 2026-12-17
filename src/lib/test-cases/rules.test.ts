@@ -57,10 +57,17 @@ describe("ruleIssues", () => {
     expect(ruleIssues(testCase({ risk: "low", priority: "P3" }))).toEqual([]);
   });
 
-  it.each(["Verify upload works", "check the label", "Test 401", "Ensure scores round", "VALIDATE input"])(
+  it.each(["Verify upload works", "check the label", "Test that 401 is returned", "Ensure scores round", "VALIDATE input"])(
     "REQ-RULE-004: rejects the filler opening in %j",
     (title) => {
       expect(ruleIssues(testCase({ title }))).toEqual([expect.stringMatching(/^title must not start with/)]);
+    },
+  );
+
+  it.each(["Test with 4 counted results has no score", "Test endpoint returns 404"])(
+    "REQ-RULE-004: allows Test as a noun in %j",
+    (title) => {
+      expect(ruleIssues(testCase({ title }))).toEqual([]);
     },
   );
 
