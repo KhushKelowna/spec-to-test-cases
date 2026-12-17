@@ -5,7 +5,7 @@ export const REVIEW_THRESHOLD = 70;
 /** Highest score a case with assumptions can have: one assumption costs 15 (REQ-RULE-002). */
 export const MAX_SCORE_WITH_ASSUMPTIONS = 85;
 export const MAX_TITLE_LENGTH = 100;
-const FILLER_OPENINGS = ["verify", "check", "test", "ensure", "validate"];
+const FILLER_OPENINGS = ["verify", "check", "ensure", "validate", "test that"];
 
 export type ConfidenceBand = "high" | "medium" | "low";
 
@@ -39,9 +39,14 @@ export function ruleIssues(testCase: TestCase): string[] {
   }
 
   const title = testCase.title.trim();
-  const firstWord = title.split(/\s+/)[0]?.toLowerCase() ?? "";
-  if (FILLER_OPENINGS.includes(firstWord)) {
-    issues.push(`title must not start with "${title.split(/\s+/)[0]}"; start with what is done`);
+  const words = title.split(/\s+/);
+  const filler = FILLER_OPENINGS.find((opening) => {
+    const count = opening.split(" ").length;
+    return words.slice(0, count).join(" ").toLowerCase() === opening;
+  });
+  if (filler) {
+    const shown = words.slice(0, filler.split(" ").length).join(" ");
+    issues.push(`title must not start with "${shown}"; start with what is done`);
   }
   if (/\bshould\b/i.test(title)) {
     issues.push('title must not contain "should"; state the outcome instead');
