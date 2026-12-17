@@ -74,13 +74,17 @@ cases:
     priority: P1
     risk: high
     steps:
-      - 'Score a test with 5 counted results: c1 passed, failed; c2 passed, passed, passed'
+      - 'Score a test with 5 counted results, all older than 7 days: c1 passed, failed; c2 passed, passed, passed'
     expected:
-      - The score is a number, not null
+      - The score is 50
     testData: *id001
     confidence:
       score: 100
-      rationale: '"At least 5" is stated exactly.'
+      rationale: '"At least 5" is stated exactly; 1 flipped / 2 commits.'
+    review:
+      status: draft
+      notes: 'test-reviewer: expected "a number, not null" would pass with any wrong formula. Dates fixed and the
+        exact score asserted.'
   - id: TC-SCORE-005
     title: Shows Not enough data below the minimum
     traces:
@@ -111,11 +115,15 @@ cases:
       - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one failed result on
         commit c3 run 29 days ago'
     expected:
-      - The test has 5 counted results and gets a score
+      - The score is 0, not null
     testData: *id001
     confidence:
       score: 90
       rationale: -10 depends on how a "day" is measured, which the spec leaves open; 29 days is safe either way.
+    review:
+      status: draft
+      notes: 'test-reviewer: "gets a score" was not assertable. c3 has one result, so it only changes the count:
+        the score must be 0, not null.'
   - id: TC-SCORE-007
     title: Result from 31 days ago is outside the window
     traces:
@@ -123,7 +131,7 @@ cases:
         quote: The window is the last 30 days of runs
     technique: boundary-value
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one result on commit
@@ -147,13 +155,16 @@ cases:
       - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one result on commit
         c3 run exactly 30 × 24 hours before `testData.now`'
     expected:
-      - The test has 5 counted results and gets a score
+      - The score is 0, not null
     testData: *id001
     assumptions:
       - The window includes a run started exactly 30 days before now.
     confidence:
       score: 75
       rationale: -15 assumes the boundary is inclusive; -10 time measurement is open.
+    review:
+      status: draft
+      notes: 'test-reviewer: "gets a score" was not assertable; now asserts 0, not null.'
   - id: TC-SCORE-009
     title: Results from all branches count together
     traces:
@@ -161,17 +172,20 @@ cases:
         quote: last 30 days of runs on any branch
     technique: equivalence-partitioning
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with c1 on branch main: passed, passed, passed and c2 on branch feature/coupons: passed, failed,
         all recent'
     expected:
-      - The test has 5 counted results and gets a score
+      - The score is 50
     testData: *id001
     confidence:
       score: 100
-      rationale: '"Any branch" is stated exactly.'
+      rationale: '"Any branch" is stated exactly; c1 and c2 each weigh 2, one is flipped.'
+    review:
+      status: draft
+      notes: 'test-reviewer: expected now asserts the value instead of "gets a score".'
   - id: TC-SCORE-010
     title: Commit with a pass and a fail is a flip
     traces:
@@ -196,7 +210,7 @@ cases:
         quote: For each commit with 2 or more results for the test
     technique: equivalence-partitioning
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with c1: passed, passed, passed; c2: passed, passed'
@@ -214,7 +228,7 @@ cases:
         quote: has both a pass and a fail
     technique: equivalence-partitioning
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with c1: failed, failed, failed; c2: failed, failed'
@@ -284,7 +298,7 @@ cases:
         quote: A commit weighs 2 if its most recent run started in the last 7 days
     technique: state-transition
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with commit A run 20 days ago (passed) and re-run 1 day ago (failed); commit B run 15 days
@@ -322,7 +336,7 @@ cases:
         quote: a percentage from 0 to 100
     technique: boundary-value
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - 'Score a test with c1: passed, failed; c2: failed, passed; c3: passed, failed'
@@ -391,7 +405,7 @@ cases:
         quote: 1 to 9 is Watch
     technique: boundary-value
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - Label a score of 1
@@ -466,7 +480,7 @@ cases:
         quote: Runs that started after "now" (clock skew) are ignored
     technique: error-guessing
     level: unit
-    priority: P1
+    priority: P2
     risk: high
     steps:
       - Score a test with 4 recent results and one flipped commit whose runs started 1 hour after `testData.now`
@@ -516,3 +530,27 @@ cases:
       score: 85
       rationale: -10 "quickly" has no stated measure, so the case shows the mechanism with weights from REQ-SCORE-009;
         -5 "quickly" is vague.
+  - id: TC-SCORE-029
+    title: Commit with one run inside and one outside the window is not eligible
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs
+      - requirement: REQ-SCORE-004
+        quote: For each commit with 2 or more results for the test
+    technique: decision-table
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1 run 35 days ago (failed) and re-run 2 days ago (passed); c2 run 1 day ago: passed,
+        passed, passed'
+    expected:
+      - The score is 0
+      - c1 is not counted as a flip
+    testData: *id001
+    confidence:
+      score: 90
+      rationale: -10 REQ-SCORE-003 and 004 interact; the window is applied before grouping by commit, which is inferred.
+    review:
+      status: draft
+      notes: 'test-reviewer: added; no case covered a commit whose runs straddle the window edge.'
