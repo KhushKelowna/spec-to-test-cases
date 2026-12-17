@@ -37,7 +37,7 @@ dashboard that flags flaky tests. Its specs are pinned in
   priority: P1
   risk: high
   steps:
-    - Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`
+    - "Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`"
   expected:
     - The response status is 401
     - No run is stored for the project
@@ -107,6 +107,7 @@ A running log, filled in from PR reviews as the project grows.
 | 1 | A validator test used a one-word quote, which the new "at least three words" rule rejects for a different reason than the test meant to check. | The failing test showed the wrong error message. The fixture now uses a longer quote. |
 | 1 | ESLint was pinned to 10.0.1, which pulled in a `minimatch` version with two moderate advisories. | `npm audit` before opening the PR. Updated to ESLint 10.17. |
 | 2 | Adding the "below 70 must be flagged" rule broke an older test that accepted a confidence of 0 on a `draft` case. Claude had not checked which existing fixtures the new rule would catch. | The full test run after wiring the rule into the validator. The fixture now marks that case `flagged`. |
+| 2 | The example case in the README and format doc, written in milestone 1, was not valid YAML: an unquoted step containing `Authorization: Bearer ...` parses as a map, not a string. | Running the doc example through `npm run validate` before opening this PR. The step is now quoted. |
 
 ## License
 

@@ -19,7 +19,7 @@ cases:
     preconditions:
       - A project exists with a known API token
     steps:
-      - Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`
+      - "Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`"
     expected:
       - The response status is 401
       - No run is stored for the project
