@@ -99,13 +99,18 @@ cases:
     risk: medium
     steps:
       - Load demo-shop's list online and note the time
-      - Turn on airplane mode and restart the app
+      - Turn on airplane mode
+      - Pull to refresh
     expected:
-      - The same list is shown
+      - The same list is still shown
       - A "last updated" time equal to the noted time is shown
     confidence:
       score: 95
       rationale: -5 the time format is not specified.
+    review:
+      status: draft
+      notes: 'test-reviewer: removed the app restart: the spec does not say saved data survives a restart, so that
+        is now a separate case with an assumption (TC-MOB-018).'
   - id: TC-MOB-007
     title: Offline first launch with no saved data says it cannot load
     traces:
@@ -308,3 +313,27 @@ cases:
       rationale: -15 assumes error responses count as read responses; -20 the spec does not mention errors here.
     review:
       status: flagged
+  - id: TC-MOB-018
+    title: Offline data is still shown after the app restarts
+    traces:
+      - requirement: REQ-MOB-003
+        quote: Offline, the app shows the last loaded data
+    technique: state-transition
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - Load demo-shop's list online
+      - Turn on airplane mode
+      - Close the app completely and open it again
+    expected:
+      - The same list is shown
+      - The "last updated" time is shown
+    assumptions:
+      - '"Last loaded data" is kept on the device, not only in memory.'
+    confidence:
+      score: 85
+      rationale: -15 assumes saved data survives a restart.
+    review:
+      status: draft
+      notes: 'test-reviewer: split from TC-MOB-006, which assumed persistence without saying so.'
