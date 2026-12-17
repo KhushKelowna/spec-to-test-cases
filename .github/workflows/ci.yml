@@ -35,3 +35,5 @@ jobs:
       # REQ-MTX-005: the committed matrix must match the specs and cases.
       - name: Traceability matrix is up to date
         run: npm run matrix -- --check
+      - name: Dashboard builds
+        run: npm run site
