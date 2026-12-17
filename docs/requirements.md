@@ -60,7 +60,9 @@ quietly ignored.
 - **REQ-RULE-002:** A case with one or more `assumptions` cannot have a confidence score above 85.
 - **REQ-RULE-003:** A case with risk `high` cannot have priority `P3`.
 - **REQ-RULE-004:** A title is at most 100 characters, does not start with `Verify`, `Check`,
-  `Test`, `Ensure` or `Validate`, and does not contain the word `should`. Case is ignored.
+  `Ensure`, `Validate` or `Test that`, and does not contain the word `should`. Case is ignored.
+  A title may start with "Test" as a noun, such as "Test with 4 results has no score", because in
+  this app a test is often the subject.
 - **REQ-RULE-005:** The confidence band is `high` for 90 to 100, `medium` for 70 to 89 and `low`
   for 0 to 69.
 
