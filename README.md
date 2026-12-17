@@ -180,7 +180,9 @@ those decisions, working through [Claude Code](https://code.claude.com).
    names carry the requirement IDs.
 3. **Agents do the test design.** `/design-tests` and `/review-tests` hand the work to the two
    subagents, which follow the rule files in `.claude/rules/`. Their runs are written up in
-   [`docs/runs/`](docs/runs/).
+   [`docs/runs/`](docs/runs/). These runs happened in Claude Code cloud sessions that could not
+   start project subagents, so the session followed each subagent's instructions itself, and the
+   design and review changes are kept in separate commits.
 4. **A human decides what the AI cannot.** Low-confidence cases are flagged, and I approve or
    correct them. The spec gaps they expose are questions for the app's spec, ready to become
    clarifications like `REQ-SCORE-009..012`.
