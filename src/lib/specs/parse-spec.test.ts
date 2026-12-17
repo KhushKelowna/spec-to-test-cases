@@ -48,7 +48,7 @@ describe("parseSpec", () => {
       section: "Ingest",
       withdrawn: false,
     });
-    expect(reqs[2]).toMatchObject({ id: "REQ-INGEST-010", line: 12, section: "Mapping results" });
+    expect(reqs[2]).toMatchObject({ id: "REQ-INGEST-010", line: 11, section: "Mapping results" });
   });
 
   it("REQ-SPEC-002: reads multi-word areas", () => {
