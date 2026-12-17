@@ -9,6 +9,11 @@ each traced to a quoted requirement line with a confidence score, and a `test-re
 challenges them. Only the low-confidence cases go to a human. A traceability matrix and a coverage
 dashboard show which requirements are covered.
 
+**[Live coverage dashboard](https://khushkelowna.github.io/spec-to-test-cases/)**: 45
+requirements, 130 traced test cases, 15 flagged by the AI for a human and approved.
+
+[![Coverage dashboard: each requirement on the left, the test cases that trace it on the right](docs/images/dashboard-requirement.png)](https://khushkelowna.github.io/spec-to-test-cases/#REQ-INGEST-005)
+
 The app under test is [Flaky Test Radar](https://github.com/KhushKelowna/flaky-test-radar), a
 dashboard that flags flaky tests. Its specs are pinned in
 [`specs/flaky-test-radar/`](specs/flaky-test-radar/).
@@ -21,8 +26,8 @@ dashboard that flags flaky tests. Its specs are pinned in
 | 2 | Rule files: test design, naming, priority, risk, confidence | Done |
 | 3 | `test-designer` subagent and `/design-tests` skill, ingest spec designed | Done |
 | 4 | `test-reviewer` subagent and `/review-tests` skill, all specs covered | Done |
-| 5 | Traceability matrix | In review |
-| 6 | Coverage dashboard on GitHub Pages | Planned |
+| 5 | Traceability matrix | Done |
+| 6 | Coverage dashboard on GitHub Pages | In review |
 
 ## How a test case looks
 
@@ -119,6 +124,14 @@ Before that, 44 of 45 requirements were covered and 1 needed review: REQ-GEN-002
 data is synthetic", whose only case was flagged because the spec gives no observable check. After
 approval, all 45 are covered.
 
+### Coverage dashboard
+
+`npm run site` builds one self-contained page from the same matrix: each requirement on the left,
+the cases that trace it on the right, with technique, level, priority, risk, confidence and review
+status. A "Needs attention" filter shows only uncovered or review-pending requirements. Every
+push to `main` validates the cases and republishes it to
+[GitHub Pages](https://khushkelowna.github.io/spec-to-test-cases/).
+
 ### A reviewer catching a weak case
 
 The designer wrote "Upload just under 10 MB is accepted" at 10,000,000 bytes, with a confident 90:
@@ -134,6 +147,7 @@ byte and added a flagged case at 10,000,001 bytes, the one size where the two re
 npm ci
 npm run validate      # check test-cases/ against the pinned specs
 npm run matrix        # regenerate docs/traceability.md
+npm run site          # build the dashboard into site/index.html
 npm test              # unit tests
 npm run specs:sync    # re-download the pinned specs
 ```
@@ -157,6 +171,29 @@ those decisions, working through [Claude Code](https://code.claude.com).
   context elsewhere. Their mechanical parts are checked by the validator (`REQ-RULE`).
 - Commits Claude wrote carry a `Co-Authored-By: Claude` trailer.
 
+### Workflow
+
+1. **Spec first.** Each milestone starts by adding its requirements to
+   [`docs/requirements.md`](docs/requirements.md) (`REQ-SPEC`, `REQ-FMT`, `REQ-VAL`, `REQ-RULE`,
+   `REQ-MTX`, `REQ-SITE`).
+2. **Tests first.** A `test:` commit with failing tests comes before each `feat:` commit; test
+   names carry the requirement IDs.
+3. **Agents do the test design.** `/design-tests` and `/review-tests` hand the work to the two
+   subagents, which follow the rule files in `.claude/rules/`. Their runs are written up in
+   [`docs/runs/`](docs/runs/).
+4. **A human decides what the AI cannot.** Low-confidence cases are flagged, and I approve or
+   correct them. The spec gaps they expose are questions for the app's spec, ready to become
+   clarifications like `REQ-SCORE-009..012`.
+5. **One PR per milestone**, CI green before merge: lint, type check, unit tests, the case
+   validator, a stale-matrix check and a dashboard build.
+
+### Numbers
+
+- 6 milestone PRs, built in one day
+- 104 unit tests on the tooling, written before the code
+- 130 test cases for 45 requirements, 23 spec-gap questions raised, 15 cases flagged for a human
+- 2 runtime dependencies (`yaml`, `zod`); the dashboard is plain HTML and CSS
+
 ### Where Claude got it wrong
 
 A running log, filled in from PR reviews as the project grows.
@@ -173,6 +210,8 @@ A running log, filled in from PR reviews as the project grows.
 | 4 | The designer marked 79% of flaky score cases P1, and four score cases only asserted that a score "exists", which a wrong formula would also pass. | The test-reviewer pass. P1 is now 48%, and the cases assert exact values. |
 | 4 | The first draft of the "fixed test drops from Flaky to Watch" case aged every commit equally, so the score could not change. | Recomputing every expected value by hand. The validator cannot check arithmetic, which is why the reviewer step exists. |
 | 4 | The title rule rejected five good titles starting with "Test", because in this app "test" is the subject, not filler. | The validator itself. The titles were reworded, and in milestone 5 the rule was narrowed to reject only "Test that". |
+| 6 | `.gitignore` had `site/` to ignore the built dashboard, which also ignored the new `src/lib/site/` source folder, so the first test commit silently contained nothing. | `git commit` reporting "nothing to commit". The ignore rules are now anchored to the repo root (`/site/`). |
+| 6 | Linking to a requirement scrolled it under the sticky filter bar, hiding its ID. | Looking at a screenshot of `#REQ-INGEST-005` before opening the PR. Fixed with `scroll-margin-top`. |
 
 ## License
 
