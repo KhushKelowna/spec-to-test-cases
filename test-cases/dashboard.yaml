@@ -62,7 +62,8 @@ cases:
       rationale: -15 assumes UTC days; -10 time zones are left open; -20 the grouping comes from practice, not the
         spec.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-DASH-004
     title: Results older than 30 days are left off the chart
     traces:
@@ -193,7 +194,8 @@ cases:
       rationale: -15 assumes null scores are not ranked; -20 the spec says nothing about tests without a score in
         the list.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-DASH-011
     title: Clicking a test opens its detail page
     traces:
@@ -288,7 +290,8 @@ cases:
       score: 65
       rationale: -15 assumes the area is hidden or says "no failures"; -20 the spec gives no outcome.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-DASH-016
     title: Choosing a branch filter updates the list and the URL
     traces:

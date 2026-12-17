@@ -77,7 +77,8 @@ cases:
       rationale: -15 assumes the generator's word lists are the reference for "synthetic"; -20 the spec gives no
         observable check; -10 needs database access the spec does not describe.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-GEN-005
     title: Every interactive element on the home page has a data-testid
     traces:

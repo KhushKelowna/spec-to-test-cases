@@ -7,16 +7,16 @@ cases in `test-cases/`. Do not edit by hand. ⚑ marks a case flagged for human 
 
 | Requirements | 45 |
 | --- | --- |
-| Covered | 44 |
-| Needs review (only flagged cases) | 1 |
+| Covered | 45 |
+| Needs review (only flagged cases) | 0 |
 | Uncovered | 0 |
 | Withdrawn | 0 |
 
 | Cases | 130 |
 | --- | --- |
 | Draft | 115 |
-| Flagged | 15 |
-| Approved | 0 |
+| Flagged | 0 |
+| Approved | 15 |
 | Rejected | 0 |
 | High confidence (90–100) | 88 |
 | Medium confidence (70–89) | 27 |
@@ -27,26 +27,26 @@ cases in `test-cases/`. Do not edit by hand. ⚑ marks a case flagged for human 
 | Requirement | Status | Cases | Flagged |
 | --- | --- | --- | --- |
 | REQ-GEN-001 | ✅ covered | TC-GEN-001, TC-GEN-002, TC-GEN-003 | 0 |
-| REQ-GEN-002 | ⚠️ needs review | TC-GEN-004 ⚑ | 1 |
+| REQ-GEN-002 | ✅ covered | TC-GEN-004 | 0 |
 | REQ-GEN-003 | ✅ covered | TC-GEN-005, TC-GEN-006, TC-GEN-007 | 0 |
 
 ## 01-ingest.md
 
 | Requirement | Status | Cases | Flagged |
 | --- | --- | --- | --- |
-| REQ-INGEST-001 | ✅ covered | TC-INGEST-001, TC-INGEST-002, TC-INGEST-003, TC-INGEST-004, TC-INGEST-005 ⚑, TC-INGEST-006, TC-INGEST-026 ⚑, TC-INGEST-057 | 2 |
-| REQ-INGEST-002 | ✅ covered | TC-INGEST-007, TC-INGEST-008, TC-INGEST-009, TC-INGEST-010, TC-INGEST-011 ⚑, TC-INGEST-012, TC-INGEST-022 | 1 |
-| REQ-INGEST-003 | ✅ covered | TC-INGEST-013, TC-INGEST-014 ⚑, TC-INGEST-015, TC-INGEST-016, TC-INGEST-017, TC-INGEST-018 ⚑ | 2 |
+| REQ-INGEST-001 | ✅ covered | TC-INGEST-001, TC-INGEST-002, TC-INGEST-003, TC-INGEST-004, TC-INGEST-005, TC-INGEST-006, TC-INGEST-026, TC-INGEST-057 | 0 |
+| REQ-INGEST-002 | ✅ covered | TC-INGEST-007, TC-INGEST-008, TC-INGEST-009, TC-INGEST-010, TC-INGEST-011, TC-INGEST-012, TC-INGEST-022 | 0 |
+| REQ-INGEST-003 | ✅ covered | TC-INGEST-013, TC-INGEST-014, TC-INGEST-015, TC-INGEST-016, TC-INGEST-017, TC-INGEST-018 | 0 |
 | REQ-INGEST-004 | ✅ covered | TC-INGEST-019, TC-INGEST-020, TC-INGEST-021, TC-INGEST-022 | 0 |
-| REQ-INGEST-005 | ✅ covered | TC-INGEST-023, TC-INGEST-024, TC-INGEST-025, TC-INGEST-026 ⚑, TC-INGEST-056 ⚑ | 2 |
+| REQ-INGEST-005 | ✅ covered | TC-INGEST-023, TC-INGEST-024, TC-INGEST-025, TC-INGEST-026, TC-INGEST-056 | 0 |
 | REQ-INGEST-006 | ✅ covered | TC-INGEST-027, TC-INGEST-028, TC-INGEST-029 | 0 |
 | REQ-INGEST-007 | ✅ covered | TC-INGEST-030, TC-INGEST-031 | 0 |
 | REQ-INGEST-015 | ✅ covered | TC-INGEST-052, TC-INGEST-053, TC-INGEST-054, TC-INGEST-055 | 0 |
 | REQ-INGEST-008 | ✅ covered | TC-INGEST-001, TC-INGEST-032, TC-INGEST-043 | 0 |
 | REQ-INGEST-010 | ✅ covered | TC-INGEST-033, TC-INGEST-034, TC-INGEST-035, TC-INGEST-036 | 0 |
-| REQ-INGEST-011 | ✅ covered | TC-INGEST-037, TC-INGEST-038, TC-INGEST-039, TC-INGEST-040, TC-INGEST-041 ⚑ | 1 |
-| REQ-INGEST-012 | ✅ covered | TC-INGEST-042, TC-INGEST-043, TC-INGEST-044 ⚑ | 1 |
-| REQ-INGEST-013 | ✅ covered | TC-INGEST-045, TC-INGEST-046, TC-INGEST-047, TC-INGEST-048 ⚑ | 1 |
+| REQ-INGEST-011 | ✅ covered | TC-INGEST-037, TC-INGEST-038, TC-INGEST-039, TC-INGEST-040, TC-INGEST-041 | 0 |
+| REQ-INGEST-012 | ✅ covered | TC-INGEST-042, TC-INGEST-043, TC-INGEST-044 | 0 |
+| REQ-INGEST-013 | ✅ covered | TC-INGEST-045, TC-INGEST-046, TC-INGEST-047, TC-INGEST-048 | 0 |
 | REQ-INGEST-014 | ✅ covered | TC-INGEST-049, TC-INGEST-050, TC-INGEST-051 | 0 |
 
 ## 02-flaky-score.md
@@ -70,11 +70,11 @@ cases in `test-cases/`. Do not edit by hand. ⚑ marks a case flagged for human 
 
 | Requirement | Status | Cases | Flagged |
 | --- | --- | --- | --- |
-| REQ-DASH-001 | ✅ covered | TC-DASH-001, TC-DASH-002, TC-DASH-003 ⚑, TC-DASH-004 | 1 |
+| REQ-DASH-001 | ✅ covered | TC-DASH-001, TC-DASH-002, TC-DASH-003, TC-DASH-004 | 0 |
 | REQ-DASH-008 | ✅ covered | TC-DASH-005, TC-DASH-006 | 0 |
-| REQ-DASH-002 | ✅ covered | TC-DASH-007, TC-DASH-008, TC-DASH-009, TC-DASH-010 ⚑ | 1 |
+| REQ-DASH-002 | ✅ covered | TC-DASH-007, TC-DASH-008, TC-DASH-009, TC-DASH-010 | 0 |
 | REQ-DASH-003 | ✅ covered | TC-DASH-011, TC-DASH-012, TC-DASH-013 | 0 |
-| REQ-DASH-004 | ✅ covered | TC-DASH-014, TC-DASH-015 ⚑ | 1 |
+| REQ-DASH-004 | ✅ covered | TC-DASH-014, TC-DASH-015 | 0 |
 | REQ-DASH-005 | ✅ covered | TC-DASH-016, TC-DASH-017 | 0 |
 | REQ-DASH-006 | ✅ covered | TC-DASH-018 | 0 |
 | REQ-DASH-007 | ✅ covered | TC-DASH-013, TC-DASH-019 | 0 |
@@ -85,9 +85,9 @@ cases in `test-cases/`. Do not edit by hand. ⚑ marks a case flagged for human 
 | --- | --- | --- | --- |
 | REQ-MOB-001 | ✅ covered | TC-MOB-001, TC-MOB-002, TC-MOB-003 | 0 |
 | REQ-MOB-002 | ✅ covered | TC-MOB-004 | 0 |
-| REQ-MOB-003 | ✅ covered | TC-MOB-005, TC-MOB-006, TC-MOB-007 ⚑, TC-MOB-018 | 1 |
+| REQ-MOB-003 | ✅ covered | TC-MOB-005, TC-MOB-006, TC-MOB-007, TC-MOB-018 | 0 |
 | REQ-MOB-004 | ✅ covered | TC-MOB-008 | 0 |
 | REQ-MOB-005 | ✅ covered | TC-MOB-009 | 0 |
 | REQ-MOB-006 | ✅ covered | TC-MOB-010, TC-MOB-011, TC-MOB-012 | 0 |
 | REQ-MOB-007 | ✅ covered | TC-MOB-013, TC-MOB-014, TC-MOB-015 | 0 |
-| REQ-MOB-008 | ✅ covered | TC-MOB-016, TC-MOB-017 ⚑ | 1 |
+| REQ-MOB-008 | ✅ covered | TC-MOB-016, TC-MOB-017 | 0 |
