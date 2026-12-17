@@ -29,8 +29,9 @@ at most 100 characters, in plain present tense.
 | `Test 401` | Not readable without the steps |
 | `Upload should be rejected if token is wrong` | "should" hides whether this is required |
 
-Titles must not start with `Verify`, `Check`, `Test`, `Ensure` or `Validate`, and must not
-contain `should`. The validator enforces this (REQ-RULE-004).
+Titles must not start with `Verify`, `Check`, `Ensure`, `Validate` or `Test that`, and must not
+contain `should`. "Test" on its own is fine as a noun ("Test with 4 results has no score"),
+because in this app a test is often the subject. The validator enforces this (REQ-RULE-004).
 
 ## Steps and expected results
 

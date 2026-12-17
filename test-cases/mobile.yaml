@@ -132,7 +132,8 @@ cases:
       score: 65
       rationale: -15 assumes an explanatory message; -20 the spec gives no outcome when nothing was ever loaded.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-MOB-008
     title: Mobile accessibility identifiers match the web data-testid values
     traces:
@@ -312,7 +313,8 @@ cases:
       score: 65
       rationale: -15 assumes error responses count as read responses; -20 the spec does not mention errors here.
     review:
-      status: flagged
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
   - id: TC-MOB-018
     title: Offline data is still shown after the app restarts
     traces:

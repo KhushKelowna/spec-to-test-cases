@@ -55,7 +55,8 @@ computed straight from the spec. Rounding (TC-SCORE-019) and the window and weig
 - Five titles were rejected for starting with "Test": `Test with 4 counted results has no score`
   and `Test endpoint returns ...`. In this app "test" is the subject, not filler, so this is a
   false positive of REQ-RULE-004. The titles were reworded. Whether the rule should only reject
-  "Test that ..." is a question for the rule's owner; it was not changed here.
+  "Test that ..." is a question for the rule's owner; it was not changed here. (Milestone 5 narrowed the rule to
+  reject only "Test that".)
 - One quote, `Access-Control-Allow-Origin: *`, was only two words. It was widened.
 
 ## Caught before the validator
