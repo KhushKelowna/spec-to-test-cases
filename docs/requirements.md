@@ -48,3 +48,18 @@ The format itself is described in [test-case-format.md](test-case-format.md).
 - **REQ-VAL-002:** The validator exits with code 1 if there is any problem, and 0 otherwise. It
   ends with a one-line summary of files, cases and problems.
 - **REQ-VAL-003:** CI runs the validator on every pull request, so a broken trace cannot merge.
+
+## Rule checks (`REQ-RULE`)
+
+The rule files in [`.claude/rules/`](../.claude/rules/) guide Claude when it designs cases. The
+parts that can be checked mechanically are enforced by the validator, so a rule cannot be
+quietly ignored.
+
+- **REQ-RULE-001:** A case with a confidence score below 70 must not have review status
+  `draft`. The designer sets it to `flagged`; a human later sets `approved` or `rejected`.
+- **REQ-RULE-002:** A case with one or more `assumptions` cannot have a confidence score above 85.
+- **REQ-RULE-003:** A case with risk `high` cannot have priority `P3`.
+- **REQ-RULE-004:** A title is at most 100 characters, does not start with `Verify`, `Check`,
+  `Test`, `Ensure` or `Validate`, and does not contain the word `should`. Case is ignored.
+- **REQ-RULE-005:** The confidence band is `high` for 90 to 100, `medium` for 70 to 89 and `low`
+  for 0 to 69.
