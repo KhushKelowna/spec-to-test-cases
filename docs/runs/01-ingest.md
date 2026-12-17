@@ -1,7 +1,10 @@
 # Design run: ingest spec
 
 - **Spec:** `specs/flaky-test-radar/01-ingest.md` at `62095f2` (14 requirements)
-- **Command:** `/design-tests 01-ingest.md`, which delegates to the `test-designer` subagent
+- **How:** a Claude Code session working from the `test-designer` subagent's instructions in
+  [`.claude/agents/test-designer.md`](../../.claude/agents/test-designer.md). This run was in a
+  cloud session where project subagents could not be started, so the session followed the same
+  instructions itself. Locally, `/design-tests 01-ingest.md` delegates to the subagent.
 - **Output:** [`test-cases/ingest.yaml`](../../test-cases/ingest.yaml)
 - **Date:** 2026-12-17
 
