@@ -81,3 +81,23 @@ quietly ignored.
   summary, then one table per spec file. Uncovered and needs-review rows are easy to spot.
 - **REQ-MTX-005:** `npm run matrix -- --check` exits with code 1 if `docs/traceability.md` is not
   what the current specs and cases produce. CI runs it, so the committed matrix is never stale.
+
+## Coverage dashboard (`REQ-SITE`)
+
+- **REQ-SITE-001:** `npm run site` writes a single self-contained page to `site/index.html`, with
+  its CSS and script inline and no requests to other hosts. The `site/` folder is not committed.
+- **REQ-SITE-002:** The page header shows the pinned source and the totals from the matrix
+  summary (REQ-MTX-003): requirements by status, cases, flagged and approved cases, and cases per
+  confidence band.
+- **REQ-SITE-003:** The page has one section per spec file. Each requirement is a row with the
+  requirement on the left (ID, status and text) and the cases that trace it on the right. Each
+  case shows its ID, title, technique, level, priority, risk, confidence score and band, review
+  status, and the quote it traces.
+- **REQ-SITE-004:** Requirements that are uncovered or need review are visually distinct, and a
+  filter shows only those. Without JavaScript the page still shows every row.
+- **REQ-SITE-005:** All text that comes from specs or test cases is HTML-escaped.
+- **REQ-SITE-006:** Every interactive element has a stable `data-testid`, and every requirement
+  row and case card has one built from its ID, such as `req-REQ-INGEST-001` and
+  `case-TC-INGEST-001`.
+- **REQ-SITE-007:** A workflow builds the page on every push to `main` and publishes it to GitHub
+  Pages. It runs the validator first, so a broken case is never published.

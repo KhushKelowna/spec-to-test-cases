@@ -1,8 +1,8 @@
 node_modules/
-coverage/
-dist/
-reports/
-site/
+/coverage/
+/dist/
+/reports/
+/site/
 .env
 .env.*
 *.log
