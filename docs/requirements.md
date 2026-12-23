@@ -40,6 +40,9 @@ The format itself is described in [test-case-format.md](test-case-format.md).
 - **REQ-FMT-006:** Confidence is a whole number from 0 to 100 with a written rationale.
 - **REQ-FMT-007:** A case can only trace requirements from its own file's area, unless the trace
   is to a `REQ-GEN` requirement, which applies to the whole app.
+- **REQ-FMT-008:** The example in [test-case-format.md](test-case-format.md) is a valid case file
+  with every text value in double quotes, because Claude copies its style. Unquoted text with a
+  colon in it does not parse as text.
 
 ## Validator (`REQ-VAL`)
 
