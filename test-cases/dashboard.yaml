@@ -642,7 +642,7 @@ cases:
     priority: P2
     risk: medium
     steps:
-      - "Open the home page of a project with results on two days, in light mode and then in dark mode"
+      - "Open the home page of a project with results on two days, and of a project with results on one day, each in light mode and then in dark mode"
       - "Compare the colour of each text in the chart with the background behind it"
     expected:
       - "Every text in the chart has a contrast ratio of at least 4.5 to 1 in light mode"
@@ -650,3 +650,6 @@ cases:
     confidence:
       score: 95
       rationale: "-5 the ratio comes from WCAG 2.2 AA for normal-size text, which the line names but does not spell out."
+    review:
+      status: draft
+      notes: "test-reviewer: added the project with one day, because its chart has one more text, the labelled value (REQ-DASH-008)."
