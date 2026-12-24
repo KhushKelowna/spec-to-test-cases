@@ -1263,6 +1263,8 @@ cases:
     traces:
       - requirement: REQ-INGEST-016
         quote: "NUL characters, which the database cannot store, are removed"
+      - requirement: REQ-INGEST-008
+        quote: "A successful upload returns HTTP 201"
     technique: negative
     level: api
     priority: P1
@@ -1318,7 +1320,7 @@ cases:
       score: 100
       rationale: "The format, the unit and the example value are stated exactly."
   - id: TC-INGEST-066
-    title: "JUnit time shorter than a second and finer than a millisecond is stored in whole milliseconds"
+    title: "JUnit time finer than a millisecond is stored in whole milliseconds"
     traces:
       - requirement: REQ-INGEST-017
         quote: "stored in whole milliseconds"
@@ -1375,6 +1377,8 @@ cases:
     traces:
       - requirement: REQ-INGEST-017
         quote: "That includes `1,234`, which could mean 1,234 seconds or 1.234"
+      - requirement: REQ-INGEST-011
+        quote: "a `<skipped>` child means `skipped`, otherwise `passed`"
     technique: boundary-value
     level: unit
     priority: P1
@@ -1442,3 +1446,51 @@ cases:
     confidence:
       score: 95
       rationale: "-5 that commas in the wrong place (12,34.5) are not thousands commas is inferred."
+
+  # Added by test-reviewer
+  - id: TC-INGEST-073
+    title: "Playwright test title with a NUL character is stored without it"
+    traces:
+      - requirement: REQ-INGEST-016
+        quote: "NUL characters, which the database cannot store, are removed"
+    technique: equivalence-partitioning
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - "Upload a Playwright report with a test title that has a NUL character between `applies` and ` coupon`"
+      - "Read the project's tests"
+    expected:
+      - "The test's name is `applies coupon`"
+    confidence:
+      score: 100
+      rationale: "\"Text\" covers names as well as messages, and removal is stated exactly."
+    review:
+      status: draft
+      notes: "test-reviewer: added; TC-INGEST-063 covers a message, but a test's name is also its identity (REQ-INGEST-010)."
+  - id: TC-INGEST-074
+    title: "JUnit character reference to NUL is removed from the stored test name"
+    traces:
+      - requirement: REQ-INGEST-016
+        quote: "NUL characters, which the database cannot store, are removed"
+    technique: error-guessing
+    level: api
+    priority: P3
+    risk: medium
+    steps:
+      - "Upload a JUnit report whose test name is `testData.xmlName`"
+      - "Read the project's tests"
+    expected:
+      - "The upload returns 201"
+      - "The test's name is `testData.storedName`"
+    testData:
+      xmlName: "applies&#0; coupon"
+      storedName: "applies coupon"
+    assumptions:
+      - "The report is accepted, although `&#0;` is not allowed in XML and REQ-INGEST-004 rejects invalid files."
+    confidence:
+      score: 75
+      rationale: "-15 assumes the report is not rejected as invalid; -10 REQ-INGEST-004 and REQ-INGEST-016 interact and the spec does not say which wins."
+    review:
+      status: draft
+      notes: "test-reviewer: added; the one place where decoding and NUL removal meet. Is a report with `&#0;` accepted or invalid?"

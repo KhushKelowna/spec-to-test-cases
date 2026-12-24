@@ -523,10 +523,10 @@ cases:
     steps:
       - "Open the home page of a project with scored tests in a window `testData.windowWidth` pixels wide"
       - "Find every area whose content is wider than the area"
-      - "Press Tab until each of these areas has the focus, then press the right arrow key"
+      - "Press Tab until the focus is on each of these areas or inside it, then press the right arrow key"
     expected:
       - "At least one area scrolls sideways at this width"
-      - "Every such area gets the focus"
+      - "Tab reaches every such area"
       - "Every such area scrolls to the right"
     testData:
       windowWidth: 320
@@ -543,12 +543,12 @@ cases:
     priority: P2
     risk: medium
     steps:
-      - "Seed a test with 50 results and a failure message with one line of 500 characters"
+      - "Seed a test with 50 results and a failure message of 500 characters with no spaces"
       - "Open its detail page in a window `testData.windowWidth` pixels wide"
       - "Find every area whose content is wider than the area"
-      - "Press Tab until each of these areas has the focus, then press the right arrow key"
+      - "Press Tab until the focus is on each of these areas or inside it, then press the right arrow key"
     expected:
-      - "Every area that scrolls sideways gets the focus"
+      - "Tab reaches every area that scrolls sideways"
       - "Every area that scrolls sideways scrolls to the right"
     testData:
       windowWidth: 320
