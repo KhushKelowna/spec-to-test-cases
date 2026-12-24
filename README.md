@@ -10,7 +10,7 @@ challenges them. Only the low-confidence cases go to a human. A traceability mat
 dashboard show which requirements are covered.
 
 **[Live coverage dashboard](https://khushkelowna.github.io/spec-to-test-cases/)**: 52
-requirements, 161 traced test cases, 15 flagged by the AI for a human and approved.
+requirements, 176 traced test cases, 15 flagged by the AI for a human and approved.
 
 [![Coverage dashboard: each requirement on the left, the test cases that trace it on the right](docs/images/dashboard-requirement.png)](https://khushkelowna.github.io/spec-to-test-cases/#REQ-INGEST-005)
 
@@ -99,16 +99,16 @@ every case is wrong until checked. It fixes what the spec makes clear and flags 
 
 ### Results so far
 
-All 52 requirements of Flaky Test Radar are covered: **161 cases, 15 of them flagged for human
+All 52 requirements of Flaky Test Radar are covered: **176 cases, 15 of them flagged for human
 review**. I accepted all their assumptions, so they are now `approved`.
 
 | Spec | Cases | Were flagged | Run notes |
 | --- | --- | --- | --- |
-| Ingest | 74 | 9 | [design](docs/runs/01-ingest.md), [review](docs/runs/01-ingest-review.md), [new requirements](docs/runs/new-requirements.md) |
-| Overview | 7 | 1 | [design and review](docs/runs/02-04-design-and-review.md) |
+| Ingest | 84 | 9 | [design](docs/runs/01-ingest.md), [review](docs/runs/01-ingest-review.md), [new requirements](docs/runs/new-requirements.md) |
+| Overview | 8 | 1 | [design and review](docs/runs/02-04-design-and-review.md), [new requirements](docs/runs/new-requirements.md) |
 | Flaky score | 29 | 0 | same |
-| Dashboard | 31 | 3 | same, [new requirements](docs/runs/new-requirements.md) |
-| Mobile | 20 | 2 | same, [new requirements](docs/runs/new-requirements.md) |
+| Dashboard | 33 | 3 | same, [new requirements](docs/runs/new-requirements.md) |
+| Mobile | 22 | 2 | same, [new requirements](docs/runs/new-requirements.md) |
 
 The spec gaps are the most useful output: questions such as "is 10 MB 10,000,000 or 10,485,760
 bytes?" that the spec never answered.
@@ -122,6 +122,7 @@ the specs and cases, so it cannot go stale.
 
 When the app's specs move on, the pin moves with them and new requirements show up as uncovered
 until they get cases ([the latest run](docs/runs/new-requirements.md) covered seven).
+New wording in an older requirement does not show up that way, so the specs diff is read too.
 
 In the first run, 44 of 45 requirements were covered and 1 needed review: REQ-GEN-002, "all demo
 data is synthetic", whose only case was flagged because the spec gives no observable check. After
@@ -196,7 +197,7 @@ those decisions, working through [Claude Code](https://code.claude.com).
 
 - 6 milestone PRs, built in one day
 - 104 unit tests on the tooling, written before the code
-- 161 test cases for 52 requirements, 29 spec-gap questions raised, 15 cases flagged for a human
+- 176 test cases for 52 requirements, 32 spec-gap questions raised, 15 cases flagged for a human
 - 2 runtime dependencies (`yaml`, `zod`); the dashboard is plain HTML and CSS
 
 ### Where Claude got it wrong

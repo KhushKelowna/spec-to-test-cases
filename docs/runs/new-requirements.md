@@ -40,18 +40,30 @@ REQ-MOB-006 that was reworded; its quote is shorter and its expected results did
 | Coverage | NUL was checked in a message only, but a test's name is also its identity | Added TC-INGEST-073 |
 | Coverage | Nothing where decoding and NUL removal meet | Added TC-INGEST-074 |
 
-## Not covered yet
+## New wording in older requirements
 
-Eight older requirements gained new wording between the two pins. Their existing cases still hold,
-so the matrix shows them as covered, but no case checks the new part:
+Eight older requirements gained new wording between the two pins. Their existing cases still held, so
+the matrix showed them as covered, but no case checked the new part. A second pass on the same day
+added 15 cases for it, none flagged:
 
-| Requirement | New wording without a case |
-| --- | --- |
-| REQ-GEN-001 | Refreshing the demo data keeps each demo test's address |
-| REQ-INGEST-003 | `runUrl` must be an `http` or `https` address |
-| REQ-INGEST-005 | A report within the limit is stored however many tests it holds |
-| REQ-INGEST-006 | Uploads of the same run that arrive at the same time |
-| REQ-INGEST-010 | The Playwright project is added to the name when a report has several |
-| REQ-INGEST-013 | Terminal colour codes are removed |
-| REQ-MOB-006 | All tests are returned, however many |
-| REQ-DASH-007 | Contrast in dark mode and inside charts |
+| Requirement | New wording | Cases |
+| --- | --- | --- |
+| REQ-GEN-001 | Refreshing the demo data keeps each demo test's address | TC-GEN-008 |
+| REQ-INGEST-003 | `runUrl` must be an `http` or `https` address | TC-INGEST-075, 076 |
+| REQ-INGEST-005 | A report within the limit is stored however many tests it holds | TC-INGEST-077 |
+| REQ-INGEST-006 | Uploads of the same run that arrive at the same time | TC-INGEST-078 |
+| REQ-INGEST-010 | The Playwright project is added to the name when a report has several | TC-INGEST-079 to 081 |
+| REQ-INGEST-013 | Terminal colour codes are removed | TC-INGEST-082 to 084 |
+| REQ-MOB-006 | All tests that ran in the scoring window are returned, however many | TC-MOB-021, 022 |
+| REQ-DASH-007 | Contrast in dark mode and inside charts | TC-DASH-032, 033 |
+
+Spec questions from this pass:
+
+| Requirement | Question | Cases |
+| --- | --- | --- |
+| REQ-INGEST-003 | Which status does a run URL that is not `http` or `https` return? | TC-INGEST-075 |
+| REQ-INGEST-006 | Does every upload of a simultaneous group return 201? | TC-INGEST-078 |
+| REQ-INGEST-013 | Are old messages cleaned in the database, or when they are read? | TC-INGEST-084 |
+
+The review changed one case: TC-DASH-033 checked a chart with two days only, which leaves out the
+labelled value that a chart with one day has. It now checks both.
